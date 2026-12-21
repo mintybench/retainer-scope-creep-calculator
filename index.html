@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scope Creep Calculator</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:520px;margin:2rem auto;padding:0 1rem;color:#1a1a1a}
+label{display:block;margin:1rem 0 .25rem;font-weight:600}
+input{width:100%;padding:.5rem;font-size:1rem;box-sizing:border-box}
+.out{margin-top:1.5rem;padding:1rem;background:#f3f6f4;border-radius:8px}
+.out b{font-size:1.4rem}
+small{color:#555}
+</style></head><body>
+<h1>Scope creep calculator</h1>
+<p>How much unpaid work leaks out of a retainer?</p>
+<label for="r">Unpaid extra requests per month</label><input id="r" type="number" min="0" step="1" value="3">
+<label for="h">Hours per request</label><input id="h" type="number" min="0" step="0.25" value="0.75">
+<label for="p">Your hourly rate ($)</label><input id="p" type="number" min="0" step="1" value="85">
+<div class="out">
+<div>Lost per month: <b id="m">$0</b></div>
+<div>Lost per year: <b id="y">$0</b></div>
+</div>
+<p><small>Default numbers are an example, not data. Runs fully in your browser.</small></p>
+<script>
+var f=function(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})};
+function c(){var r=+document.getElementById("r").value||0,h=+document.getElementById("h").value||0,p=+document.getElementById("p").value||0,m=r*h*p;
+document.getElementById("m").textContent=f(m);document.getElementById("y").textContent=f(m*12)}
+["r","h","p"].forEach(function(i){document.getElementById(i).addEventListener("input",c)});c();
+</script></body></html>
